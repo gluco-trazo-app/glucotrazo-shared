@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glucotrazo-shared"
+version = "0.1.0"
+description = "Contrato común de GlucoTrazo: modelos Pydantic, A2A, seguridad, logs, fechas y guardrails."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Equipo GlucoTrazo" }]
+keywords = ["glucotrazo", "a2a", "langgraph", "pydantic", "diabetes"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "pydantic==2.14.4",
+  "a2a-sdk[http-server]==0.3.26",
+  "starlette==1.10.0",
+  "httpx==0.29.0",
+  "fastapi==0.165.0",
+  "langgraph==1.2.24",
+  "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.6",
+]
+testing = [
+  "uvicorn==0.55.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glucotrazo_shared"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/glucotrazo_shared",
+  "README.md",
+  "LICENSE",
+  ".env.example",
+  "docs",
+  "tests",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]
